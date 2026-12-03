@@ -4,6 +4,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { Poppins } from "next/font/google";
+import Script from "next/script";
 import { routing } from "@/i18n/routing";
 import { ConvexClientProvider } from "@/lib/convex";
 import { SiteHeader } from "@/components/site-header";
@@ -108,6 +109,9 @@ export default async function LocaleLayout({ children, params }: Props) {
         </ConvexClientProvider>
       </body>
       {gaId ? <GoogleAnalytics gaId={gaId} /> : null}
+      <Script id="metricool-tracker" strategy="afterInteractive">
+        {`function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"71511a6178ef86ad35b1a65bd179c6b5"})});`}
+      </Script>
     </html>
   );
 }
